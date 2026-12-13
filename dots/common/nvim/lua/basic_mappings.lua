@@ -23,6 +23,36 @@ map("n", "<leader>w" , ":w<CR>", ns)
 map("n", "<leader>rc", ":e " .. vim.fn.expand("$HOME/.config/nvim/init.lua") .. "<CR>", ns)
 map("n", "<leader>rv", ":e .nvimrc<CR>", ns)
 
+-- Reload custom Lua config (without restarting Nvim)
+local function reload_config()
+	local core_modules = {
+		"basic_mappings",
+		"snippets.common",
+		"editor.options",
+		"editor.filetype",
+		"editor.cursor",
+		"editor.tab",
+		"editor.window",
+		"themes.terminal_colors",
+	}
+	for _, mod in ipairs(core_modules) do
+		package.loaded[mod] = nil
+		require(mod)
+	end
+
+	-- Also clear any dynamically loaded ft_impl modules
+	for name, _ in pairs(package.loaded) do
+		if name:match("^ft_impl%.") then
+			package.loaded[name] = nil
+		end
+	end
+
+	vim.notify("Nvim 核心 Lua 配置已重新加载！(插件配置变更请使用 :Lazy reload <插件名>)", vim.log.levels.INFO)
+end
+
+vim.api.nvim_create_user_command("ReloadConfig", reload_config, { desc = "Reload Nvim core Lua config" })
+map("n", "<leader>rr", reload_config, vim.tbl_extend("force", ns, { desc = "Reload Core Lua Config" }))
+
 -- source .nvimrc on save
 do
   local grp = vim.api.nvim_create_augroup("NVIMRC", { clear = true })

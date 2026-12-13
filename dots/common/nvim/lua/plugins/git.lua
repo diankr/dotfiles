@@ -72,14 +72,18 @@ end
 
 local function setup_git_colors()
 	local function apply()
-		-- Screenshot colors #8EC07C / #FB4934 with HSV S and V scaled to 70%.
-		local add, delete = "#6E8665", "#B0584E"
+		-- Gruvbox colors #8EC07C / #FB4934 / #FABD2F with HSV S and V scaled to 70%.
+		local add, delete, change = "#6E8665", "#B0584E", "#DBAF42"
 		vim.api.nvim_set_hl(0, "GitSignsAdd", { fg = add })
+		vim.api.nvim_set_hl(0, "GitSignsChange", { fg = change })
 		vim.api.nvim_set_hl(0, "GitSignsDelete", { fg = delete })
 		vim.api.nvim_set_hl(0, "GitSignsTopdelete", { fg = delete })
+		vim.api.nvim_set_hl(0, "GitSignsChangedelete", { fg = change })
 		-- Native diff splits and Gitsigns previews share these backgrounds.
 		vim.api.nvim_set_hl(0, "DiffAdd", { bg = add })
+		vim.api.nvim_set_hl(0, "DiffChange", { bg = change })
 		vim.api.nvim_set_hl(0, "DiffDelete", { bg = delete })
+		vim.api.nvim_set_hl(0, "DiffText", { bg = "#FABD2F", fg = "#1D2021" })
 		vim.api.nvim_set_hl(0, "GitSignsAddPreview", { link = "DiffAdd" })
 		vim.api.nvim_set_hl(0, "GitSignsDeletePreview", { link = "DiffDelete" })
 	end
@@ -226,5 +230,38 @@ return {
 				},
 			},
 		},
+		config = function(_, opts)
+			-- 修复 codediff.nvim 在 Unix/macOS 下生成虚拟 buffer URI 带有 4 个斜杠 (codediff:////Users/...)
+			-- 导致 coc.nvim (vscode-uri 规范) 解析抛出 [UriError] 的问题：
+			-- "[UriError]: If a URI does not contain an authority component, then the path cannot begin with two slash characters"
+			local vf = require("codediff.core.virtual_file")
+			local orig_create_url = vf.create_url
+			local orig_parse_url = vf.parse_url
+
+			vf.create_url = function(git_root, commit, filepath)
+				local url = orig_create_url(git_root, commit, filepath)
+				return (url:gsub("^codediff:////", "codediff:///"))
+			end
+
+			vf.parse_url = function(url)
+				local g, c, f = orig_parse_url(url)
+				if g then
+					if not g:match("^%a:") and not g:match("^/") then
+						g = "/" .. g
+					end
+					return g, c, f
+				end
+				return nil
+			end
+
+			vim.api.nvim_create_autocmd("BufReadCmd", {
+				pattern = "codediff:///*",
+				callback = function(args)
+					vim.b[args.buf].coc_enabled = 0
+				end,
+			})
+
+			require("codediff").setup(opts)
+		end,
 	},
 }

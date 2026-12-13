@@ -1,21 +1,21 @@
--- terminal 16 palette for :terminal buffer
+-- terminal 16 palette for :terminal buffer (Gruvbox Material)
 local t = {
-  [0]  = "#000000",
-  [1]  = "#FF5555",
-  [2]  = "#50FA7B",
-  [3]  = "#F1FA8C",
-  [4]  = "#BD93F9",
-  [5]  = "#FF79C6",
-  [6]  = "#8BE9FD",
-  [7]  = "#BFBFBF",
-  [8]  = "#4D4D4D",
-  [9]  = "#FF6E67",
-  [10] = "#5AF78E",
-  [11] = "#F4F99D",
-  [12] = "#CAA9FA",
-  [13] = "#FF92D0",
-  [14] = "#9AEDFE",
-  [15] = "#E6E6E6",
+  [0]  = "#504945",
+  [1]  = "#fb4934",
+  [2]  = "#b8bb26",
+  [3]  = "#fabd2f",
+  [4]  = "#83a598",
+  [5]  = "#d3869b",
+  [6]  = "#8ec07c",
+  [7]  = "#ebdbb2",
+  [8]  = "#504945",
+  [9]  = "#fb4934",
+  [10] = "#b8bb26",
+  [11] = "#fabd2f",
+  [12] = "#83a598",
+  [13] = "#d3869b",
+  [14] = "#8ec07c",
+  [15] = "#ebdbb2",
 }
 
 for i, hex in pairs(t) do

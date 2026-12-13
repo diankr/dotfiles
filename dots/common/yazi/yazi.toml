@@ -1,14 +1,17 @@
 [opener]
 text = [
-	{ run = 'nvim "$@"', block = true, desc = "Nvim" }
+	{ run = 'nvim %s', block = true, desc = "Nvim" }
+]
+edit = [
+	{ run = 'nvim %s', block = true, desc = "Nvim" }
 ]
 
 vd_tab_profile = [
-  { run = 'osascript /Users/kouteki/.config/yazi/vd_new_tab.applescript "$@"', orphan = true, desc = "VisiData" }
+  { run = 'osascript /Users/kouteki/.config/yazi/vd_new_tab.applescript %s', orphan = true, desc = "VisiData" }
 ]
 
 mpv_audio = [
-	{ run = '/opt/homebrew/bin/mpv --vid=no --audio-display=no --really-quiet "$@"', orphan = true, desc = "MpvAudio" }
+	{ run = '/opt/homebrew/bin/mpv --vid=no --audio-display=no --really-quiet %s', orphan = true, desc = "MpvAudio" }
 ]
 
 [open]

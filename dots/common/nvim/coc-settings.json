@@ -56,5 +56,10 @@
 		"parameter"
 	],
 	"semanticTokens.enable": true,
-	"semanticTokens.highlightPriority": 3
+	"semanticTokens.highlightPriority": 3,
+	// outline & tree
+	"outline.sortBy": "position",
+	"outline.followCursor": false,
+	"tree.key.toggleSelection": "x",
+	"tree.key.actions": "a"
 }

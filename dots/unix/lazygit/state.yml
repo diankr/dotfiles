@@ -7,5 +7,6 @@ recentrepos:
     - /Users/kouteki/CodeWork/Rust/tako
 startuppopupversion: 5
 lastversion: 0.66.2
-customcommandshistory: []
+customcommandshistory:
+    - git fetch --prune
 hidecommandlog: false

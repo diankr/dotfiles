@@ -76,7 +76,7 @@ return {
 			["<S-left>"] = "preview-page-reset",
 		  },
 		  fzf = {
-			["Q"]		= "abort",
+			["esc"]		= "abort",
 			["ctrl-h"]	 = "unix-line-discard",
 			["ctrl-k"]	 = "half-page-down",
 			["ctrl-b"]	 = "half-page-up",

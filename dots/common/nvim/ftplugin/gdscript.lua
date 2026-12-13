@@ -1,5 +1,5 @@
-local map = vim.api.nvim_buf_set_keymap
-map(0, "n", "<localleader>e", "<cmd>lua require('snacks').explorer.open()<CR>", {noremap = true, silent = true})
+local sidebar = require("ft_impl.gdscript.outline_sidebar")
+sidebar.setup_keymaps(0)
 
 if vim.g.gdscript_first_read == nil then
 	vim.g.gdscript_first_read = true
@@ -9,12 +9,13 @@ end
 local cmd = [[osascript -e 'tell application "iTerm2" to activate']]
 vim.fn.jobstart(cmd, {detach = true})
 
--- Auto Open Snacks.Explorer when first_read (moved out of autocmd)
+-- Auto Open Snacks.Explorer + CocOutline when first_read
 if vim.g.gdscript_first_read then
-	require("snacks").explorer.open()
-	vim.defer_fn(function ()
-		vim.cmd("wincmd l")
-	end, 100)
+	sidebar.open_sidebar(function()
+		vim.defer_fn(function()
+			vim.cmd("wincmd l")
+		end, 50)
+	end)
 	vim.g.gdscript_first_read = false
 end
 
@@ -25,4 +26,3 @@ require("snippets.gdscript")
 require("ft_impl.gdscript.debugger")
 require("ft_impl.gdscript.debug_run")
 require("ft_impl.gdscript.locate_file")
-
