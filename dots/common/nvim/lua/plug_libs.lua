@@ -29,6 +29,7 @@ require("lazy").setup({
 		{ import = "plugins.treesitter" },
 		{ import = "plugins.godot" },
 		-- render
+		{ import = "render.csv" },
 		{ import = "render.markdown" },
 	},
 	-- defaults = { lazy = true },

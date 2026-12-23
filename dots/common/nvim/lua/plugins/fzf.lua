@@ -29,6 +29,7 @@ return {
 	},
 	-- 仅在用到这些键位/命令时再加载，实现懒加载
 	keys = {
+	  { "<leader>?", "<cmd>FzfWhich<CR>", desc = "FZF Command Palette" },
 	  { "<C-p>",	  fzf_exec("files"),		desc = "FZF Files" },
 	  -- 你原来 <C-f> 走 :Rg，这里换成 fzf-lua 的项目级 grep
 	  { "<C-f>",	  fzf_exec("grep_project"), desc = "FZF Ripgrep (project)" },
@@ -46,7 +47,7 @@ return {
 	  -- 兼容你习惯的 :Rg 命令（如果你肌肉记忆就是 :Rg）
 	  { ":Rg",  fzf_exec("grep_project"), mode = "c", desc = "Ripgrep (project)" },
 	},
-	cmd = { "FzfLua" },
+	cmd = { "FzfLua", "FzfWhich" },
 
 	opts = function()
 	  local actions = require("fzf-lua.actions")
@@ -135,6 +136,9 @@ return {
 	config = function(_, opts)
 	  local fzf = require("fzf-lua")
 	  fzf.setup(opts)
+	  vim.api.nvim_create_user_command("FzfWhich", function()
+		require("plugins.fzf_which").open()
+	  end, { desc = "Browse keymaps and commands by category" })
 	  -- 生成 :Files / :Rg / :Buffers ... 等 fzf.vim 同名命令
 	  fzf.setup_fzfvim_cmds()
 	end,

@@ -1,11 +1,5 @@
--- Set RenderMarkdown Text Color
-vim.api.nvim_set_hl(0, "RenderMarkdownText", { fg = "#83A598", bg = "#1D2021"})
-vim.opt_local.winhighlight:append(
-	{
-		Normal = "RenderMarkdownText",
-		NormalNC = "RenderMarkdownText",
-	}
-)
+-- Keep cursor line background consistent with buffer background
+vim.opt_local.cursorlineopt = "number"
 
 -- RenderMarkdown Toggle
 vim.keymap.set("n", "<localleader>mr", "<cmd>RenderMarkdown toggle<CR>", { buffer = true, desc = "render-markdown: Toggle"} )

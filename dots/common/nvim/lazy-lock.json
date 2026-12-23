@@ -3,6 +3,7 @@
   "cinnamon.nvim": { "branch": "master", "commit": "450cb3247765fed7871b41ef4ce5fa492d834215" },
   "coc.nvim": { "branch": "release", "commit": "78694d6ed89e004fe2649fe763c671243801def7" },
   "codediff.nvim": { "branch": "main", "commit": "09d9ebef2cc5a5c04db7a349cd6c61bdf84ecc8e" },
+  "csvview.nvim": { "branch": "main", "commit": "f61cdcd2053f23df2620cc4f2c6b15bcd19725fa" },
   "fzf-lua": { "branch": "main", "commit": "8671012a7b2a1648595952c655039d51fb301c14" },
   "gdscript-extended-lsp.nvim": { "branch": "master", "commit": "ce2f6a3f2460d2c73a41a5a78b1068c6beab8a65" },
   "gitsigns.nvim": { "branch": "main", "commit": "fd780920613e541cbdfac41bf711583ed49f9249" },
